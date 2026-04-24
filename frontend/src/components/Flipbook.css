@@ -1,0 +1,631 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&family=Nunito:wght@400;700;900&display=swap');
+
+/* ── Wrapper ────────────────────────────────── */
+.fb-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  scale: calc(0.95);
+}
+
+.magic-book {
+  box-shadow:
+    0 25px 60px rgba(86, 21, 21, 0.8),
+    0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* ── Page base ──────────────────────────────── */
+.page {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  box-sizing: border-box;
+}
+
+/* ═══════════════════════════════════════════════
+   FRONT COVER — Burnt Sienna + Gold Filigree
+═══════════════════════════════════════════════ */
+.page-cover-front {
+  background: linear-gradient(160deg,
+    #8B2500 0%, #A0320A 20%, #B8420F 40%,
+    #9C3008 60%, #7A2200 80%, #6B1C00 100%
+  ) !important;
+  position: relative;
+}
+
+.cover-filigree-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.book-spine-effect {
+  position: absolute;
+  left: 14px;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: rgba(0,0,0,0.2);
+  box-shadow: 1px 0 0 rgba(212,175,55,0.1);
+  z-index: 5;
+}
+
+.cover-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 18px 20px 28px;
+  box-sizing: border-box;
+}
+
+.cover-border {
+  border: 1.5px solid rgba(212,175,55,0.55);
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 12px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.cover-border::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 0.5px solid rgba(212,175,55,0.25);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Ornament */
+.cover-ornament {
+  font-size: 2.2rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.7));
+  animation: ornamentGlow 4s ease-in-out infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes ornamentGlow {
+  0%, 100% { filter: drop-shadow(0 2px 8px rgba(0,0,0,0.7)); }
+  50% { filter: drop-shadow(0 2px 16px rgba(212,175,55,0.6)) drop-shadow(0 0 25px rgba(212,175,55,0.25)); }
+}
+
+.cover-divider {
+  width: 55%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.5), transparent);
+  margin: 6px 0;
+}
+
+.cover-main-title {
+  font-family: 'Cinzel Decorative', serif !important;
+  font-size: clamp(0.75rem, 2.2vw, 0.95rem) !important;
+  color: #D4AF37 !important;
+  text-align: center;
+  line-height: 1.35;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8), 0 0 20px rgba(212,175,55,0.3);
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.cover-sub-title {
+  font-family: 'IM Fell English', serif !important;
+  font-style: italic;
+  font-size: clamp(0.55rem, 1.5vw, 0.7rem) !important;
+  color: rgba(212,175,55,0.6) !important;
+  text-align: center;
+  letter-spacing: 2px;
+  margin-top: 6px;
+}
+
+.cover-badge-medieval {
+  background: rgba(212,175,55,0.15);
+  border: 1px solid rgba(212,175,55,0.4);
+  color: rgba(212,175,55,0.85);
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 1px;
+  margin-bottom: 10px;
+}
+
+.cover-footer-area {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.cover-author-line {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 0.6rem;
+  color: rgba(212,175,55,0.5);
+  letter-spacing: 1.5px;
+}
+
+/* ═══════════════════════════════════════════════
+   BACK OF COVER — Inside endpaper
+═══════════════════════════════════════════════ */
+.page-back-of-cover {
+  background: linear-gradient(160deg, #f5ede0 0%, #ede0cc 100%) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  border-left: 1px solid rgba(0,0,0,0.08);
+}
+
+.endpaper-decoration {
+  text-align: center;
+}
+
+.endpaper-seal {
+  font-size: 1.6rem;
+  opacity: 0.3;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.endpaper-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: #8B6914;
+  opacity: 0.7;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.endpaper-name-line {
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #8B6914, transparent);
+  opacity: 0.4;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════════
+   INNER STORY PAGES — Aged parchment
+═══════════════════════════════════════════════ */
+.page-inner {
+  background: #f9f0e1 !important;
+  background-image:
+    linear-gradient(to right, rgba(139,99,56,0.08) 0%, transparent 6%),
+    radial-gradient(ellipse at 50% 0%, rgba(212,175,55,0.04) 0%, transparent 70%) !important;
+}
+
+.page-content {
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Decorative chapter header */
+.page-chapter-head {
+  text-align: center;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.page-drop-cap-ornament {
+  font-size: 0.6rem;
+  letter-spacing: 4px;
+  color: rgba(139,99,56,0.4);
+  font-family: 'Cinzel', serif;
+  text-transform: uppercase;
+}
+
+/* Image frame with worn border */
+.image-frame {
+  width: 100%;
+  height: 145px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 2px solid rgba(139,99,56,0.25);
+  box-shadow:
+    0 3px 10px rgba(0,0,0,0.12),
+    inset 0 0 0 1px rgba(212,175,55,0.2);
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.image-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 70%, rgba(249,240,225,0.3) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(15%) contrast(1.02);
+}
+
+/* Text section */
+.text-section {
+  flex: 1;
+  overflow: hidden;
+}
+
+.text-section p {
+  font-family: 'IM Fell English', serif;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #3a2a1a;
+  text-align: justify;
+  margin: 0;
+  hyphens: auto;
+}
+
+/* Page footer */
+.page-footer {
+  margin-top: auto;
+  text-align: center;
+  padding-top: 6px;
+  position: relative;
+}
+
+.page-footer::before {
+  content: '';
+  display: block;
+  width: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139,99,56,0.3), transparent);
+  margin: 0 auto 5px;
+}
+
+.page-number {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  color: rgba(139,99,56,0.5);
+  letter-spacing: 2px;
+}
+
+/* ═══════════════════════════════════════════════
+   BACK COVER
+═══════════════════════════════════════════════ */
+.page-cover-back {
+  background: linear-gradient(160deg,
+    #6B1C00 0%, #7A2200 20%, #9C3008 40%,
+    #B8420F 60%, #A0320A 80%, #8B2500 100%
+  ) !important;
+  position: relative;
+}
+
+.book-spine-effect-right {
+  position: absolute;
+  right: 14px; top: 0; bottom: 0;
+  width: 2px;
+  background: rgba(0,0,0,0.2);
+  box-shadow: -1px 0 0 rgba(212,175,55,0.1);
+  z-index: 5;
+}
+
+.back-cover-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 28px 20px 18px;
+  box-sizing: border-box;
+}
+
+.back-cover-border {
+  border: 1.5px solid rgba(212,175,55,0.55);
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.back-cover-border::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 0.5px solid rgba(212,175,55,0.25);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.finish-seal {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 3px 12px rgba(0,0,0,0.6));
+  animation: sealPulse 3s ease-in-out infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); filter: drop-shadow(0 3px 18px rgba(212,175,55,0.5)); }
+}
+
+.back-cover-title {
+  font-family: 'Cinzel Decorative', serif !important;
+  font-size: clamp(1rem, 3vw, 1.3rem) !important;
+  color: #D4AF37 !important;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6), 0 0 30px rgba(212,175,55,0.3);
+  margin: 6px 0;
+}
+
+.back-blurb {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 11px;
+  color: rgba(212,175,55,0.75);
+  text-align: center;
+  line-height: 1.6;
+  margin: 14px 0;
+  padding: 0 8px;
+}
+
+.back-footer {
+  width: 80%;
+  margin-top: auto;
+  text-align: center;
+}
+
+.back-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.4), transparent);
+  margin-bottom: 8px;
+}
+
+.tagline {
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(212,175,55,0.5);
+}
+
+/* ═══════════════════════════════════════════════
+   NAVIGATION CONTROLS
+═══════════════════════════════════════════════ */
+.fb-controls {
+  display: flex;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.fb-nav-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #D4AF37;
+  background: transparent;
+  border: 1px solid rgba(212,175,55,0.4);
+  padding: 8px 20px;
+  border-radius: 1px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.fb-nav-btn:hover {
+  background: rgba(212,175,55,0.1);
+  border-color: rgba(212,175,55,0.7);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4), 0 0 20px rgba(212,175,55,0.15);
+  transform: translateY(-1px);
+}
+
+.fb-nav-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.3);
+}
+
+/* ── Hard density fix ───────────────────────── */
+[data-density="hard"] {
+  z-index: 2;
+}
+
+.page-blank {
+  background: transparent;
+}
+
+/* REMOVE ALL FLIPBOOK SHADOWS (global fix) */
+.magic-book .stf__shadow,
+.magic-book .stf__hardShadow {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+/* REMOVE PAGE LIFT EFFECT */
+.magic-book .stf__item,
+.magic-book .stf__block {
+  box-shadow: none !important;
+}
+
+.page-blank {
+  background: #00000000 !important;
+  box-shadow: none !important;
+}
+
+.magic-book .stf__shadow,
+.magic-book .stf__hardShadow {
+  display: none !important;
+}
+
+/* ═══════════════════════════════════════════════
+   HARD RESET: REMOVE ALL FLIPBOOK SHADOW SYSTEMS
+═══════════════════════════════════════════════ */
+
+/* kill wrapper shadows */
+.magic-book .stf__item {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* kill page surface shadows */
+.magic-book .stf__block {
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* kill flip shadow overlays */
+.magic-book .stf__shadow,
+.magic-book .stf__hardShadow {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+/* kill any pseudo lighting effects */
+.magic-book .stf__item::before,
+.magic-book .stf__item::after,
+.magic-book .stf__block::before,
+.magic-book .stf__block::after {
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* kill GPU filter shadows */
+.magic-book * {
+  filter: none !important;
+}
+
+.fb-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Base transition for the internal flipbook container */
+.fb-wrapper .stf__wrapper {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* FRONT COVER: Shift Left (to center the right-hand page) */
+.fb-wrapper.pos-front .stf__wrapper {
+  transform: translateX(-255px); 
+}
+
+/* SPREAD: No shift (standard two-page view) */
+.fb-wrapper.pos-spread .stf__wrapper {
+  transform: translateX(0);
+}
+
+/* BACK COVER: Shift Right (to center the left-hand page) */
+.fb-wrapper.pos-back .stf__wrapper {
+  transform: translateX(225px);
+}
+
+/* Update your page-content class */
+.page-content {
+  padding: 35px 30px; /* More generous side margins */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.image-frame {
+  width: 100%;
+  height: 60%;
+  aspect-ratio: 16 / 9; /* Keeps images consistent */
+  margin-bottom: 25px; /* Pushes text down */
+  border: 1px solid rgba(139, 99, 56, 0.2); /* Soft border */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* Soft lift */
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.text-section p {
+  font-family: 'IM Fell English', serif; /* Or 'Georgia', 'Crimson Text' */
+  font-size: 15px; /* Slightly larger for readability */
+  line-height: 1.7; /* Crucial for that "book" feel */
+  color: #3a2a1a;
+  text-align: justify;
+  margin: 0;
+  hyphens: auto;
+}
+
+.fb-controls {
+  margin-top: 15px; /* Pull them closer to the book */
+  display: flex;
+  gap: 10px;
+}
+
+.fb-nav-btn {
+  background: white;
+  border: 2px solid #f2f2f2;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: bold;
+  color: #D4AF37; /* Match your gold theme */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+
+.back-action-area {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+}
+
+.back-regenerate-btn {
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid #d4af37;
+  color: #d4af37;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-family: 'Cinzel', serif; /* Or your theme font */
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.back-regenerate-btn:hover:not(:disabled) {
+  background: #d4af37;
+  color: #1a1a1a;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+.back-regenerate-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.back-regenerate-btn.loading .btn-icon {
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

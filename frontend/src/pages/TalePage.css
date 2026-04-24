@@ -1,0 +1,445 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&family=Nunito:wght@400;700;900&display=swap');
+
+html.dark-theme .tale-page {
+  background-color: #020617;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(148, 163, 184, 0.1) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='none'/%3E%3Ccircle cx='30' cy='30' r='0.8' fill='rgba(148,163,184,0.05)'/%3E%3Ccircle cx='0' cy='0' r='0.8' fill='rgba(148,163,184,0.05)'/%3E%3Ccircle cx='60' cy='0' r='0.8' fill='rgba(148,163,184,0.05)'/%3E%3Ccircle cx='0' cy='60' r='0.8' fill='rgba(148,163,184,0.05)'/%3E%3Ccircle cx='60' cy='60' r='0.8' fill='rgba(148,163,184,0.05)'/%3E%3C/svg%3E");
+}
+
+html.dark-theme .tale-page::before {
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
+}
+
+html.dark-theme .tale-top-title {
+  color: rgba(148, 163, 184, 0.85);
+}
+
+/* ── Page Root ─────────────────────────────── */
+.tale-page {
+  min-height: 100vh;
+  background-color: #c1ae9c00;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(139, 69, 19, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(180, 120, 40, 0.1) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='none'/%3E%3Ccircle cx='30' cy='30' r='0.8' fill='rgba(212,175,55,0.08)'/%3E%3Ccircle cx='0' cy='0' r='0.8' fill='rgba(212,175,55,0.08)'/%3E%3Ccircle cx='60' cy='0' r='0.8' fill='rgba(212,175,55,0.08)'/%3E%3Ccircle cx='0' cy='60' r='0.8' fill='rgba(212,175,55,0.08)'/%3E%3Ccircle cx='60' cy='60' r='0.8' fill='rgba(212,175,55,0.08)'/%3E%3C/svg%3E");
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Atmospheric particles ──────────────────── */
+.tale-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Floating dust particles ────────────────── */
+.dust-particle {
+  position: fixed;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.4);
+  pointer-events: none;
+  z-index: 1;
+  animation: drift linear infinite;
+}
+
+@keyframes drift {
+  0%   { transform: translateY(100vh) translateX(0px); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(-20px) translateX(30px); opacity: 0; }
+}
+
+/* ── Content wrapper ────────────────────────── */
+.tale-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 960px;
+}
+
+/* ── Top title (before book appears) ───────── */
+.tale-top-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  color: rgba(212, 175, 55, 0.7);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+  text-align: center;
+  transition: opacity 0.6s ease;
+}
+
+.tale-top-title.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── CLOSED BOOK STAGE ──────────────────────── */
+.book-closed-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.book-closed-stage.generating {
+  transform: scale(1.02);
+}
+
+.book-closed-stage.opening {
+  animation: bookRise 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes bookRise {
+  0%   { transform: scale(1) translateY(0); opacity: 1; }
+  40%  { transform: scale(1.08) translateY(-20px); opacity: 1; }
+  100% { transform: scale(0) translateY(-80px); opacity: 0; }
+}
+
+/* ── THE BOOK COVER ─────────────────────────── */
+.book-cover-3d {
+  position: relative;
+  width: clamp(260px, 40vw, 340px);
+  aspect-ratio: 2/3;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: perspective(1200px) rotateY(-8deg) rotateX(3deg);
+  filter: drop-shadow(0 30px 60px rgba(0,0,0,0.8)) drop-shadow(0 10px 20px rgba(0,0,0,0.6));
+  transition: transform 0.4s ease, filter 0.4s ease;
+  will-change: transform;
+}
+
+.book-cover-3d:hover {
+  transform: perspective(1200px) rotateY(-4deg) rotateX(1deg) translateY(-8px);
+  filter: drop-shadow(0 40px 80px rgba(0,0,0,0.9)) drop-shadow(0 15px 30px rgba(212, 175, 55, 0.2));
+}
+
+/* ── Spine ──────────────────────────────────── */
+.book-spine {
+  position: absolute;
+  left: -22px;
+  top: 3px;
+  width: 22px;
+  height: calc(100% - 6px);
+  background: linear-gradient(180deg,
+    #5c2a0a 0%, #7a3b12 15%, #6b3010 50%, #7a3b12 85%, #5c2a0a 100%
+  );
+  transform-origin: right;
+  transform: rotateY(-70deg) skewY(0deg);
+  border-radius: 3px 0 0 3px;
+  overflow: hidden;
+}
+
+.book-spine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.4) 0%, rgba(212, 175, 55, 0.1) 50%, rgba(0,0,0,0.3) 100%);
+}
+
+/* ── Cover face ─────────────────────────────── */
+.book-cover-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 6px 6px 2px;
+  overflow: hidden;
+  background: linear-gradient(160deg,
+    #8B2500 0%,
+    #A0320A 20%,
+    #B8420F 40%,
+    #9C3008 60%,
+    #7A2200 80%,
+    #6B1C00 100%
+  );
+}
+
+/* Leather texture overlay */
+.book-cover-face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  opacity: 0.6;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Light reflection */
+.book-cover-face::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 45%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ── Gold border frame ──────────────────────── */
+.cover-gold-frame {
+  position: absolute;
+  inset: 12px;
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.cover-gold-frame::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 0.5px solid rgba(212, 175, 55, 0.3);
+  border-radius: 1px;
+}
+
+/* ── SVG filigree corners ───────────────────── */
+.cover-filigree {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ── Cover inner content ────────────────────── */
+.cover-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20% 12%;
+  box-sizing: border-box;
+}
+
+.cover-emblem {
+  font-size: clamp(2.2rem, 8vw, 3rem);
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6));
+  animation: emblemPulse 4s ease-in-out infinite;
+  line-height: 1;
+}
+
+@keyframes emblemPulse {
+  0%, 100% { filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6)); }
+  50%  { filter: drop-shadow(0 2px 16px rgba(212,175,55,0.5)) drop-shadow(0 0 30px rgba(212,175,55,0.2)); }
+}
+
+.cover-title-text {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(0.8rem, 2.5vw, 1.1rem);
+  color: #D4AF37;
+  text-align: center;
+  line-height: 1.4;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8), 0 0 20px rgba(212,175,55,0.3);
+  letter-spacing: 1px;
+  margin: 4px 0;
+}
+
+.cover-subtitle-text {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: clamp(0.6rem, 1.5vw, 0.75rem);
+  color: rgba(212, 175, 55, 0.65);
+  text-align: center;
+  letter-spacing: 2px;
+  margin-top: 6px;
+}
+
+.cover-divider {
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.5), transparent);
+  margin: 4px 0;
+}
+
+/* ── GENERATE BUTTON ────────────────────────── */
+.generate-btn-wrapper {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.generate-btn {
+  position: relative;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #1a0f05;
+  background: linear-gradient(135deg, #D4AF37 0%, #F0D060 40%, #D4AF37 60%, #B8941E 100%);
+  border: none;
+  padding: 14px 36px;
+  border-radius: 2px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow:
+    0 4px 0 #7a5a0a,
+    0 6px 20px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.generate-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.generate-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 #7a5a0a,
+    0 10px 30px rgba(0,0,0,0.6),
+    0 0 40px rgba(212,175,55,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.generate-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #7a5a0a,
+    0 3px 10px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.generate-btn:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.generate-btn .btn-icon {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 0.9rem;
+}
+
+/* Shimmer sweep on button */
+.generate-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  animation: btnShimmer 3s ease-in-out infinite;
+}
+
+@keyframes btnShimmer {
+  0%   { left: -100%; }
+  40%  { left: 140%; }
+  100% { left: 140%; }
+}
+
+.btn-hint {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 0.7rem;
+  color: rgba(212, 175, 55, 0.45);
+  letter-spacing: 1px;
+}
+
+/* ── LOADING STATE ──────────────────────────── */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  border-radius: 2px 6px 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  z-index: 20;
+  animation: fadeInOverlay 0.4s ease forwards;
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.rune-spinner {
+  font-size: 2rem;
+  animation: runesSpin 2s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(212,175,55,0.8));
+}
+
+@keyframes runesSpin {
+  0%   { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.loading-text {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: rgba(212, 175, 55, 0.9);
+  text-transform: uppercase;
+  animation: loadingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes loadingPulse {
+  0%, 100% { opacity: 0.5; }
+  50%  { opacity: 1; }
+}
+
+/* ── OPEN BOOK STAGE ────────────────────────── */
+.book-open-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: bookReveal 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes bookReveal {
+  0%   { opacity: 0; transform: scale(0.6) translateY(40px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── Flipbook overrides for medieval theme ── */
+.tale-flipbook-wrapper .magic-book {
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.8),
+    0 10px 30px rgba(0,0,0,0.6),
+    0 0 80px rgba(212,175,55,0.08);
+  border-radius: 2px;
+}
+
+/* ── Candle glow effect behind book ─────────── */
+.book-glow {
+  position: absolute;
+  width: 120%;
+  height: 60px;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(212,175,55,0.15) 0%, transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+

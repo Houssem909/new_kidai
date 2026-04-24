@@ -1,0 +1,458 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap');
+
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --bg:           #fff7ed;
+  --surface:      #ffffff;
+  --surface-2:    #fffbf5;
+  --border:       #fed7aa;
+  --border-focus: #f97316;
+
+  --orange:       #ea580c;
+  --orange-dark:  #c2410c;
+  --orange-light: #ffedd5;
+  --blue:         #2563eb;
+  --blue-light:   #dbeafe;
+  --blue-dark:    #1d4ed8;
+  --green:        #16a34a;
+  --green-light:  #dcfce7;
+  --green-dark:   #15803d;
+  --red:          #dc2626;
+  --red-light:    #fee2e2;
+  --red-dark:     #b91c1c;
+  --purple:       #7c3aed;
+  --purple-light: #ede9fe;
+  --yellow:       #ca8a04;
+  --yellow-light: #fef9c3;
+
+  --text:         #1e293b;
+  --text-mid:     #475569;
+  --text-soft:    #94a3b8;
+
+  --shadow-sm:    0 2px 8px rgba(234, 88, 12, 0.10);
+  --shadow-md:    0 4px 20px rgba(234, 88, 12, 0.13);
+  --shadow-card:  0 6px 30px rgba(234, 88, 12, 0.10);
+
+  --radius-sm:    10px;
+  --radius-md:    16px;
+  --radius-lg:    24px;
+  --radius-xl:    32px;
+}
+
+html.dark-theme {
+  --bg:           #0f172a;
+  --surface:      #1e293b;
+  --surface-2:    #334155;
+  --border:       #475569;
+  --border-focus: #f97316;
+
+  --orange:       #fb923c;
+  --orange-dark:  #ea580c;
+  --orange-light: #7c2d12;
+  --blue:         #60a5fa;
+  --blue-light:   #1e3a8a;
+  --blue-dark:    #1d4ed8;
+  --green:        #4ade80;
+  --green-light:  #14532d;
+  --green-dark:   #15803d;
+  --red:          #f87171;
+  --red-light:    #7f1d1d;
+  --red-dark:     #b91c1c;
+  --purple:       #c4b5fd;
+  --purple-light: #312e81;
+  --yellow:       #facc15;
+  --yellow-light: #573c0d;
+
+  --text:         #f8fafc;
+  --text-mid:     #cbd5e1;
+  --text-soft:    #94a3b8;
+
+  --shadow-sm:    0 2px 8px rgba(255, 255, 255, 0.08);
+  --shadow-md:    0 4px 20px rgba(255, 255, 255, 0.08);
+  --shadow-card:  0 6px 30px rgba(0, 0, 0, 0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── PAGE ───────────────────────────────────────────────── */
+.quiz-container {
+  min-height: 100vh;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(234, 88, 12, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(124, 58, 237, 0.07) 0%, transparent 40%);
+  font-family: 'Nunito Sans', sans-serif;
+  color: var(--text);
+  padding: 44px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* ─── HEADING ────────────────────────────────────────────── */
+.quiz-container > h1 {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 900;
+  color: var(--orange);
+  text-align: center;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+/* ─── TOP GENERATE BUTTON ────────────────────────────────── */
+.quiz-container > button {
+  background: var(--orange);
+  border: none;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 14px 30px;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--orange-dark);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.quiz-container > button:hover  { transform: translateY(-2px); box-shadow: 0 7px 0 var(--orange-dark); }
+.quiz-container > button:active { transform: translateY(3px);  box-shadow: 0 2px 0 var(--orange-dark); }
+.quiz-container > button:disabled {
+  background: #fdba74;
+  box-shadow: 0 5px 0 #fb923c;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ─── EMPTY MESSAGE ──────────────────────────────────────── */
+.quiz-container > p {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-soft);
+  background: var(--surface);
+  border: 2px dashed var(--border-focus);
+  border-radius: var(--radius-lg);
+  padding: 20px 32px;
+  text-align: center;
+}
+
+/* ─── PROGRESS BAR ───────────────────────────────────────── */
+.quiz-progress {
+  width: 100%;
+  max-width: 640px;
+  height: 12px;
+  background: var(--orange-light);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), #f59e0b);
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.quiz-progress-fill::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 16px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 99px;
+}
+
+/* ─── QUIZ CARD ──────────────────────────────────────────── */
+.quiz-card {
+  width: 100%;
+  max-width: 640px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 32px 36px;
+  box-shadow: var(--shadow-card);
+  animation: cardEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ─── QUESTION COUNTER ───────────────────────────────────── */
+.quiz-card h2 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quiz-card h2::before { content: '❓'; font-size: 1.1rem; }
+
+.quiz-card h2::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: var(--orange-light);
+  border-radius: 99px;
+}
+
+/* ─── QUESTION TEXT ──────────────────────────────────────── */
+.question {
+  font-family: 'Nunito', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+/* ─── OPTIONS ────────────────────────────────────────────── */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.option {
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  color: var(--text-mid);
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 14px 18px;
+  text-align: left;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s, color 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.option .option-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  background: var(--border);
+  color: var(--text-mid);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 900;
+  transition: background 0.15s, color 0.15s;
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  color: var(--blue);
+  transform: translateX(4px);
+}
+
+.option:hover:not(:disabled) .option-label {
+  background: var(--blue);
+  color: #fff;
+}
+
+.option.selected {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.option.selected .option-label {
+  background: var(--blue);
+  color: #fff;
+}
+
+.option:disabled { cursor: not-allowed; opacity: 0.8; transform: none; }
+
+/* ─── SUBMIT BUTTON (inside card) ────────────────────────── */
+.quiz-card > button {
+  width: 100%;
+  background: var(--blue);
+  border: none;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--blue-dark);
+  transition: transform 0.1s, box-shadow 0.1s, opacity 0.15s;
+}
+
+.quiz-card > button:hover:not(:disabled)  { transform: translateY(-2px); box-shadow: 0 6px 0 var(--blue-dark); }
+.quiz-card > button:active:not(:disabled) { transform: translateY(2px);  box-shadow: 0 2px 0 var(--blue-dark); }
+.quiz-card > button:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* ─── RESULT ─────────────────────────────────────────────── */
+.result {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: resultIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes resultIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.correct {
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--green);
+  background: var(--green-light);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 4px solid var(--green);
+}
+
+.wrong {
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--red);
+  background: var(--red-light);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 4px solid var(--red);
+}
+
+.explanation {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--text-mid);
+  background: var(--yellow-light);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  border-left: 4px solid var(--yellow);
+}
+
+/* ─── NEXT BUTTON (inside result) ────────────────────────── */
+.result > button {
+  align-self: flex-end;
+  background: var(--orange);
+  border: none;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--orange-dark);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.result > button:hover  { transform: translateY(-2px); box-shadow: 0 6px 0 var(--orange-dark); }
+.result > button:active { transform: translateY(2px);  box-shadow: 0 2px 0 var(--orange-dark); }
+
+/* ─── FINAL STATE ────────────────────────────────────────── */
+.final {
+  width: 100%;
+  max-width: 640px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 48px 36px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  animation: cardEnter 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  position: relative;
+  overflow: hidden;
+}
+
+.final::before {
+  content: '🏆';
+  display: block;
+  font-size: 4rem;
+  margin-bottom: 16px;
+  animation: trophySpin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes trophySpin {
+  from { transform: rotate(-20deg) scale(0.5); opacity: 0; }
+  to   { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+.final h2 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--orange);
+  margin-bottom: 10px;
+}
+
+.final > p {
+  font-family: 'Nunito', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 28px;
+  background: var(--yellow-light);
+  border-radius: var(--radius-md);
+  padding: 12px 24px;
+  display: inline-block;
+}
+
+.final > div {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.final > div button {
+  background: transparent;
+  border: 2px solid var(--border-focus);
+  color: var(--orange);
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 12px 22px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+}
+
+.final > div button:hover {
+  background: var(--orange);
+  color: #fff;
+  border-color: var(--orange);
+  transform: scale(1.04);
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 580px) {
+  .quiz-container { padding: 28px 16px 60px; }
+  .quiz-card { padding: 24px 20px; }
+  .question  { font-size: 15px; }
+  .final     { padding: 36px 24px; }
+}

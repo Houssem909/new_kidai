@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@800&display=swap');
+
+:root {
+  --ink: #111;
+  --paper: #fffef9;
+  --yellow: #ffe135;
+  --red: #e8291c;
+  --gutter: 12px; /* Controlled distance between all panels */
+}
+
+html.dark-theme {
+  --ink: #f8fafc;
+  --paper: #0f172a;
+  --yellow: #facc15;
+  --red: #fb7185;
+}
+
+.comic-page {
+  min-height: 100vh;
+  background: #f5f0e8;
+  padding: 40px 20px;
+  font-family: 'Nunito', sans-serif;
+}
+
+.comic-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.comic-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.comic-header-title {
+  font-family: 'Bangers';
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  -webkit-text-stroke: 1.5px var(--ink);
+  text-shadow: 4px 4px 0 var(--yellow);
+  color: var(--ink);
+}
+
+.comic-generate-btn {
+  font-family: 'Bangers';
+  font-size: 1.5rem;
+  padding: 12px 30px;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  cursor: pointer;
+  transition: 0.1s;
+}
+
+.comic-generate-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* GRID CONTAINER */
+.comic-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter); /* Vertical distance between rows */
+  background: transparent;
+}
+
+.comic-row {
+  display: flex;
+  gap: var(--gutter); /* Horizontal distance between panels */
+  align-items: stretch;
+}
+
+/* BASE PANEL STYLE */
+.comic-panel {
+  flex: 1;
+  position: relative;
+  aspect-ratio: 1 / 0.85;
+  background: var(--ink); /* The thick outer black border */
+  overflow: visible;
+}
+
+.panel-inner {
+  width: 100%;
+  height: 100%;
+  clip-path: inherit;
+  background: var(--paper);
+  position: relative;
+}
+
+
+
+/* --- ROW 1 GEOMETRY (Parallel Right Slant) --- */
+.panel-1 { clip-path: polygon(0% 0%, 100% 0%, 85% 100%, 0% 100%); }
+.panel-2 { 
+  clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+  z-index: 3;
+  margin-left: -50px;
+}
+.panel-3 { clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%); 
+  z-index: 3;
+  margin-left: -50px;}
+
+/* --- ROW 2 GEOMETRY (The Slice/Mirror) --- */
+.panel-4 { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); }
+/* Slants outward: Top-right is 80%, Bottom-right is 100% */
+.panel-5 { clip-path: polygon(0% 0%, 80% 0%, 100% 100%, 0% 100%);  z-index: 3;
+  margin-left: 5px; }
+/* Slants inward: Top-left is 0%, Bottom-left is 20% (Parallel to Panel 5) */
+.panel-6 { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 20% 100%); 
+  z-index: 3;
+  margin-left: -65px;}
+
+/* UI ELEMENTS */
+.comic-panel__overlay {
+  position: absolute;
+  inset: 0;
+  clip-path: inherit;
+  background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+  pointer-events: none;
+}
+
+.comic-panel__number {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  font-family: 'Bangers';
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  padding: 2px 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.comic-panel__sfx {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 10;
+  font-family: 'Bangers';
+  font-size: 2rem;
+  color: var(--red);
+  -webkit-text-stroke: 1px var(--ink);
+  text-shadow: 2px 2px 0 white;
+  transform: rotate(12deg);
+}
+
+.comic-panel__bubble {
+  position: absolute;
+  bottom: 12px;
+  left: 8%;
+  right: 8%;
+  z-index: 20;
+  background: #fff;
+  border: 3px solid var(--ink);
+  padding: 10px;
+  border-radius: 40% 40% 40% 40% / 20% 20% 20% 20%;
+  font-family: 'Bangers';
+  font-size: 0.9rem;
+  text-align: center;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* LOADING STATE */
+.comic-loading {
+  text-align: center;
+  padding: 100px 0;
+}
+.comic-loading-sfx {
+  font-family: 'Bangers';
+  font-size: 4rem;
+  color: var(--red);
+  animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .comic-row {
+    flex-direction: column;
+  }
+  .comic-panel {
+    clip-path: none !important;
+    aspect-ratio: 4/3;
+  }
+  .panel-inner, .comic-panel__img {
+    clip-path: none !important;
+  }
+}
+
+.comic-panel {
+  flex: 1;
+  position: relative;
+  aspect-ratio: 1 / 0.85;
+  background: var(--ink); /* This acts as the border color */
+  overflow: visible;
+  /* Apply a drop-shadow that acts as a 4px black outline around the clipped shape */
+  filter: drop-shadow(0 0 0 var(--ink)) 
+          drop-shadow(2px 2px 0 var(--ink)) 
+          drop-shadow(-2px -2px 0 var(--ink)) 
+          drop-shadow(2px -2px 0 var(--ink)) 
+          drop-shadow(-2px 2px 0 var(--ink));
+}
+
+.panel-inner {
+  width: 100%;
+  height: 100%;
+  clip-path: inherit;
+  background: var(--paper);
+  position: relative;
+  /* Scale it down slightly or use a margin to reveal the black background underneath */
+  transform: scale(0.98); 
+}
+
+.comic-panel__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* Ensure the image doesn't bleed over the border */
+  clip-path: inherit;
+}
+
+.comic-row {
+  display: flex;
+  gap: var(--gutter);
+  align-items: stretch;
+  /* Ensure the row doesn't clip the drop-shadows of the panels */
+  padding: 10px; 
+}

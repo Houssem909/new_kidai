@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: kidai-auth
+
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/edudom_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: 
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: clipper.pro.909@gmail.com
+    password: gkcazdiksktyggyp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+
+server:
+  port: 8080
+
+kidai:
+  jwt:
+    secret: ${JWT_SECRET:kidaiSuperSecretKeyThatIsAtLeast256BitsLongForSecurityPurposes2024}
+    expiration: 86400000
+    refresh-expiration: 604800000
+
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+
+  email:
+    verification-expiry: 24
+    reset-expiry: 1
+
+logging:
+  level:
+    com.kidai: DEBUG
+    org.springframework.mail: DEBUG
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+  datasource:
+    url: ${DATABASE_URL}
+    driver-class-name: org.postgresql.Driver
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
